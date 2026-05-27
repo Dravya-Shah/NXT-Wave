@@ -3,6 +3,7 @@
    ========================================================================= */
 
 function initCountdown() {
+  const daysSpan = document.getElementById('timer-days');
   const hoursSpan = document.getElementById('timer-hours');
   const minutesSpan = document.getElementById('timer-minutes');
   const secondsSpan = document.getElementById('timer-seconds');
@@ -11,9 +12,9 @@ function initCountdown() {
   let countdownEnd = localStorage.getItem('challenge_countdown_end');
   const now = new Date().getTime();
 
-  // If no timer exists or the timer expired, set a new 14-hour timer
+  // If no timer exists or the timer expired, set a new 3-day timer
   if (!countdownEnd || parseInt(countdownEnd) < now) {
-    countdownEnd = now + (13 * 60 * 60 * 1000) + (42 * 60 * 1000) + (19 * 60 * 1000); // 13h 42m 19s
+    countdownEnd = now + (2 * 24 * 60 * 60 * 1000) + (23 * 60 * 60 * 1000) + (59 * 60 * 1000) + (50 * 1000); // 2d 23h 59m 50s (approx 3 days)
     localStorage.setItem('challenge_countdown_end', countdownEnd.toString());
   }
 
@@ -22,20 +23,22 @@ function initCountdown() {
     let timeLeft = parseInt(countdownEnd) - current;
 
     if (timeLeft <= 0) {
-      // Reset ever-green countdown to 24h
-      const newEnd = current + (24 * 60 * 60 * 1000);
+      // Reset ever-green countdown to 3 days
+      const newEnd = current + (3 * 24 * 60 * 60 * 1000);
       localStorage.setItem('challenge_countdown_end', newEnd.toString());
       countdownEnd = newEnd.toString();
-      timeLeft = 24 * 60 * 60 * 1000;
+      timeLeft = 3 * 24 * 60 * 60 * 1000;
     }
 
+    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
     const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
 
-    hoursSpan.textContent = hours.toString().padStart(2, '0');
-    minutesSpan.textContent = minutes.toString().padStart(2, '0');
-    secondsSpan.textContent = seconds.toString().padStart(2, '0');
+    if (daysSpan) daysSpan.textContent = days.toString().padStart(2, '0');
+    if (hoursSpan) hoursSpan.textContent = hours.toString().padStart(2, '0');
+    if (minutesSpan) minutesSpan.textContent = minutes.toString().padStart(2, '0');
+    if (secondsSpan) secondsSpan.textContent = seconds.toString().padStart(2, '0');
   }
 
   updateTimer();
@@ -280,6 +283,37 @@ function updateStreakUI(streakVal, selectedDay = null) {
    REGISTRATION CONTROLLER
    ========================================================================= */
 
+function updateGrowthDashboardStats() {
+  const openedDynamic = localStorage.getItem('challenge_opened_form_dynamic') === 'true';
+  const registeredDynamic = localStorage.getItem('challenge_registered_dynamic') === 'true';
+
+  const openedCount = 1890 + (openedDynamic ? 1 : 0);
+  const registeredCount = 930 + (registeredDynamic ? 1 : 0);
+
+  const openedPercent = (openedCount / 4200) * 100;
+  const regPercent = (registeredCount / 4200) * 100;
+
+  // Update Metrics Cards in Analyst Portal
+  const registeredCard = document.getElementById('dash-stat-registered');
+  const regPercentCard = document.getElementById('dash-stat-reg-percent');
+
+  if (registeredCard) registeredCard.textContent = registeredCount.toLocaleString();
+  if (regPercentCard) regPercentCard.textContent = `${regPercent.toFixed(2)}% Visit-to-Reg Conversion`;
+
+  // Update SVG Funnel Text Nodes
+  const funnelTextOpened = document.getElementById('funnel-text-opened');
+  const funnelTextRegistered = document.getElementById('funnel-text-registered');
+
+  if (funnelTextOpened) funnelTextOpened.textContent = `2. Opened Form: ${openedCount.toLocaleString()} (${openedPercent.toFixed(1)}%)`;
+  if (funnelTextRegistered) funnelTextRegistered.textContent = `3. Registered: ${registeredCount.toLocaleString()} (${regPercent.toFixed(1)}%)`;
+}
+
+function redirectToGoogleForm() {
+  localStorage.setItem('challenge_opened_form_dynamic', 'true');
+  updateGrowthDashboardStats();
+  window.open('https://docs.google.com/forms/d/e/1FAIpQLSfrA-e2AbxiQ77TaRJytjsC0ILkxpSkZ5Zm5kxl0ghxK_ikzA/viewform', '_blank');
+}
+
 function openRegisterModal() {
   document.getElementById('register-modal').classList.add('modal-open');
 }
@@ -311,6 +345,7 @@ function handleRegistrationSubmit(e) {
 
   const userData = { name, email, university, whatsapp };
   localStorage.setItem('challenge_registered', 'true');
+  localStorage.setItem('challenge_registered_dynamic', 'true'); // Dynamic tracker!
   localStorage.setItem('challenge_user_data', JSON.stringify(userData));
   localStorage.setItem('challenge_streak_progress', '1'); // Start Day 1
   localStorage.setItem('challenge_user_refs', '0'); // Start referrals
@@ -327,9 +362,10 @@ function handleRegistrationSubmit(e) {
   closeRegisterModal();
   openSuccessModal();
 
-  // Reload Leaderboard & Streaks
+  // Reload Leaderboard, Streaks, & Growth Dashboard
   loadLeaderboard();
   updateStreakUI(1);
+  updateGrowthDashboardStats();
 }
 
 function copyReferralLink() {
@@ -494,7 +530,28 @@ const funnelInsights = {
 };
 
 function selectFunnelStage(stageId) {
-  const data = funnelInsights[stageId];
+  const openedDynamic = localStorage.getItem('challenge_opened_form_dynamic') === 'true';
+  const registeredDynamic = localStorage.getItem('challenge_registered_dynamic') === 'true';
+
+  const openedCount = 1890 + (openedDynamic ? 1 : 0);
+  const registeredCount = 930 + (registeredDynamic ? 1 : 0);
+
+  const openedPercent = (openedCount / 4200) * 100;
+  const regPercent = (registeredCount / 4200) * 100;
+  const formConv = (registeredCount / openedCount) * 100;
+
+  // Clone base details
+  const data = JSON.parse(JSON.stringify(funnelInsights[stageId]));
+  
+  // Dynamically inject values
+  if (stageId === 'opened') {
+    data.volume = `${openedCount.toLocaleString()} Students`;
+    data.percentage = `${openedPercent.toFixed(1)}% of visits`;
+  } else if (stageId === 'registered') {
+    data.volume = `${registeredCount.toLocaleString()} Students`;
+    data.percentage = `${regPercent.toFixed(1)}% of visits | ${formConv.toFixed(1)}% of form openings`;
+  }
+
   if (!data) return;
 
   // Toggle active styling on SVG polygons
@@ -596,5 +653,67 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     // Standard initial load state
     updateStreakUI(1);
+  }
+
+  // 4. Load Dynamic growth dashboard stats
+  updateGrowthDashboardStats();
+
+  // 5. Detect Google Form Return Submission Hook (?submitted=true)
+  const urlParams = new URLSearchParams(window.location.search);
+  const hasSubmitted = urlParams.get('submitted') === 'true';
+  
+  if (hasSubmitted && !isRegistered) {
+    // Customize registration modal dynamically for name activation
+    const modalTitle = document.querySelector('#register-modal .modal-header h3');
+    const modalDesc = document.querySelector('#register-modal .modal-header p');
+    
+    if (modalTitle) modalTitle.textContent = "Activate Your AI Dashboard ⚡";
+    if (modalDesc) modalDesc.textContent = "Congratulations on completing your Google Form registration! Enter your name below to instantly generate your verified certificate and start your streak.";
+
+    // Pre-fill hidden fields to bypass HTML5 validation and hide their containers
+    const emailInput = document.getElementById('student-email');
+    const uniInput = document.getElementById('student-university');
+    const whatsappInput = document.getElementById('student-whatsapp');
+
+    if (emailInput) {
+      emailInput.value = "registered@googleform.com";
+      emailInput.removeAttribute('required');
+      emailInput.closest('.form-group').style.display = 'none';
+    }
+    if (uniInput) {
+      uniInput.value = "Verified Alumnus";
+      uniInput.removeAttribute('required');
+      uniInput.closest('.form-group').style.display = 'none';
+    }
+    if (whatsappInput) {
+      whatsappInput.value = "9999999999";
+      whatsappInput.removeAttribute('required');
+      // WhatsApp parent is .phone-input-wrapper inside .form-group
+      whatsappInput.closest('.phone-input-wrapper').closest('.form-group').style.display = 'none';
+    }
+
+    // Hide terms checkbox container
+    const termsCheckbox = document.getElementById('terms-agree');
+    if (termsCheckbox) {
+      termsCheckbox.checked = true;
+      termsCheckbox.closest('.checkbox-group').style.display = 'none';
+    }
+
+    // Update submit button text
+    const submitBtn = document.querySelector('#register-modal form button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.innerHTML = "Activate Dashboard & Certificate &rarr;";
+    }
+
+    // Hide Google Form backup link (since they already submitted it!)
+    const backupLink = document.querySelector('#register-modal form div[style*="text-align: center"]');
+    if (backupLink) {
+      backupLink.style.display = 'none';
+    }
+
+    // Auto-open modal with a 500ms smooth delay
+    setTimeout(() => {
+      openRegisterModal();
+    }, 500);
   }
 });

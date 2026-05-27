@@ -67,16 +67,18 @@
             <div class="countdown-card">
               <span class="countdown-label">🚨 Cohort Closing Soon: Spots Remaining: <strong class="color-alert">24</strong></span>
               <div class="timer-display">
-                <div class="time-block"><span id="timer-hours">13</span><label>hours</label></div>
+                <div class="time-block"><span id="timer-days">02</span><label>days</label></div>
                 <div class="time-separator">:</div>
-                <div class="time-block"><span id="timer-minutes">42</span><label>mins</label></div>
+                <div class="time-block"><span id="timer-hours">23</span><label>hours</label></div>
                 <div class="time-separator">:</div>
-                <div class="time-block"><span id="timer-seconds">19</span><label>secs</label></div>
+                <div class="time-block"><span id="timer-minutes">59</span><label>mins</label></div>
+                <div class="time-separator">:</div>
+                <div class="time-block"><span id="timer-seconds">50</span><label>secs</label></div>
               </div>
             </div>
             
             <div class="hero-cta-wrapper">
-              <button class="btn btn-primary btn-glow ripple-btn" onclick="openRegisterModal()">
+              <button class="btn btn-primary btn-glow ripple-btn" onclick="redirectToGoogleForm()">
                 Claim Your Free Spot Now &rarr;
               </button>
               <div class="cta-microcopy">
@@ -325,7 +327,7 @@
         </div>
 
         <div class="text-center mt-50">
-          <button class="btn btn-primary btn-glow ripple-btn" onclick="openRegisterModal()">
+          <button class="btn btn-primary btn-glow ripple-btn" onclick="redirectToGoogleForm()">
             Enroll Now to Unlock Day 1 Free &rarr;
           </button>
         </div>
@@ -426,90 +428,6 @@
       </div>
     </footer>
 
-    <!-- REGISTRATION MODAL FORM -->
-    <div id="register-modal" class="modal-overlay">
-      <div class="modal-card">
-        <button class="close-modal-btn" onclick="closeRegisterModal()">&times;</button>
-        
-        <div class="modal-header">
-          <h3>Claim Your Free Spot ⚡</h3>
-          <p>Complete this form to secure your seat in Cohort #84, start your streak, and preview your certificate.</p>
-        </div>
-        
-        <form id="registration-form" onsubmit="handleRegistrationSubmit(event)">
-          <div class="form-group">
-            <label for="student-name">Full Name (Exactly as on Certificate)</label>
-            <input type="text" id="student-name" placeholder="John Doe" required oninput="syncCertificateName(this.value)">
-          </div>
-
-          <div class="form-group">
-            <label for="student-email">University Email Address</label>
-            <input type="email" id="student-email" placeholder="john.doe@university.edu" required>
-          </div>
-
-          <div class="form-group">
-            <label for="student-university">College / University Name</label>
-            <input type="text" id="student-university" placeholder="VIT University" required>
-          </div>
-
-          <div class="form-group">
-            <label for="student-whatsapp">WhatsApp Number (For daily challenge delivery)</label>
-            <div class="phone-input-wrapper">
-              <span class="phone-prefix">+91</span>
-              <input type="tel" id="student-whatsapp" placeholder="9876543210" pattern="[6789][0-9]{9}" required title="Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.">
-            </div>
-          </div>
-
-          <div class="form-group checkbox-group">
-            <input type="checkbox" id="terms-agree" required checked>
-            <label for="terms-agree">I understand that I must maintain a 7-day streak to claim my verified certificate. I agree to receive daily challenges via WhatsApp.</label>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-block btn-glow">
-            Confirm Registration & Get Link &rarr;
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <!-- SUCCESS MODAL (POST-SIGNUP POPUP) -->
-    <div id="success-modal" class="modal-overlay">
-      <div class="success-card modal-card text-center">
-        <div class="success-icon">🎉</div>
-        <h2>Registration Confirmed!</h2>
-        <p class="success-intro">Welcome to Cohort #84, <strong id="success-name-display">Scholar</strong>!</p>
-        
-        <div class="onboarding-steps-container">
-          <h4>🚨 CRITICAL NEXT STEPS TO ACTIVATE CHALLENGE</h4>
-          <div class="onboarding-step-item">
-            <div class="step-badge">1</div>
-            <div class="step-text">
-              <h5>Join the Official WhatsApp Cohort</h5>
-              <p>Day 1 challenge triggers instantly inside the WhatsApp Group. Click below to join.</p>
-              <a href="https://wa.me/mockgroup" target="_blank" class="btn btn-emerald btn-whatsapp-join" onclick="completeOnboardingStep1()">
-                🟢 Click to Join WhatsApp Group
-              </a>
-            </div>
-          </div>
-
-          <div class="onboarding-step-item">
-            <div class="step-badge">2</div>
-            <div class="step-text">
-              <h5>Share Custom Referral Link</h5>
-              <p>Copy and share your unique referral link to earn leaderboard points and secure your rank!</p>
-              <div class="referral-link-box">
-                <input type="text" id="custom-referral-input" readonly value="https://aiacademy.edu/challenge?ref=10283">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="copyReferralLink()">Copy</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <button class="btn btn-secondary mt-20" onclick="closeSuccessModal()">
-          Close & Check Dashboard
-        </button>
-      </div>
-    </div>
 
   </main>
 
@@ -536,8 +454,8 @@
           </div>
           <div class="metric-summary-card text-emerald">
             <label>Net Registrations</label>
-            <h3>930</h3>
-            <span class="m-sub">22.14% Visit-to-Reg Conversion</span>
+            <h3 id="dash-stat-registered">930</h3>
+            <span class="m-sub" id="dash-stat-reg-percent">22.14% Visit-to-Reg Conversion</span>
           </div>
           <div class="metric-summary-card text-alert">
             <label>Biggest Drop-Off Stage</label>
@@ -578,11 +496,11 @@
                 
                 <!-- STAGE 2: Opened Form (1890) -->
                 <polygon points="85,95 415,95 385,155 115,155" class="funnel-polygon stage-opened" onclick="selectFunnelStage('opened')"/>
-                <text x="250" y="125" class="funnel-text">2. Opened Form: 1,890 (45.0%)</text>
+                <text x="250" y="125" class="funnel-text" id="funnel-text-opened">2. Opened Form: 1,890 (45.0%)</text>
                 
                 <!-- STAGE 3: Registered (930) -->
                 <polygon points="120,160 380,160 350,220 150,220" class="funnel-polygon stage-registered" onclick="selectFunnelStage('registered')"/>
-                <text x="250" y="190" class="funnel-text">3. Registered: 930 (22.1%)</text>
+                <text x="250" y="190" class="funnel-text" id="funnel-text-registered">3. Registered: 930 (22.1%)</text>
                 
                 <!-- STAGE 4: Attended Day 1 (390) - LEAK CRITICAL -->
                 <polygon points="155,225 345,225 315,285 185,285" class="funnel-polygon stage-attended critical-leak" onclick="selectFunnelStage('attended')"/>
@@ -904,12 +822,12 @@
               </div>
 
               <div class="link-item">
-                <label>2. Dynamic Signup Form Hook</label>
+                <label>2. Active Google Form Link</label>
                 <div class="link-copier">
-                  <input type="text" readonly value="Integrated Live Registration Modal" id="link-form">
-                  <button class="btn btn-secondary btn-sm" onclick="copyText('link-form')">Copy Title</button>
+                  <input type="text" readonly value="https://docs.google.com/forms/d/e/1FAIpQLSfrA-e2AbxiQ77TaRJytjsC0ILkxpSkZ5Zm5kxl0ghxK_ikzA/viewform" id="link-form">
+                  <button class="btn btn-secondary btn-sm" onclick="copyText('link-form')">Copy Link</button>
                 </div>
-                <span class="link-note">Working client-side script in app.js that registers users, validates data, and triggers custom streaks.</span>
+                <span class="link-note">The official external signup form link connected to the challenge registration pipeline.</span>
               </div>
             </div>
 
@@ -939,7 +857,95 @@
         <p>Prepared by Growth Marketing Intern Applicant | AI Academy Strategy Portal</p>
       </div>
     </footer>
-  </section>
+  </main>
+  <!-- REGISTRATION MODAL FORM -->
+  <div id="register-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="close-modal-btn" onclick="closeRegisterModal()">&times;</button>
+      
+      <div class="modal-header">
+        <h3>Claim Your Free Spot ⚡</h3>
+        <p>Complete this form to secure your seat in Cohort #84, start your streak, and preview your certificate.</p>
+      </div>
+      
+      <form id="registration-form" onsubmit="handleRegistrationSubmit(event)">
+        <div class="form-group">
+          <label for="student-name">Full Name (Exactly as on Certificate)</label>
+          <input type="text" id="student-name" placeholder="John Doe" required oninput="syncCertificateName(this.value)">
+        </div>
+
+        <div class="form-group">
+          <label for="student-email">University Email Address</label>
+          <input type="email" id="student-email" placeholder="john.doe@university.edu" required>
+        </div>
+
+        <div class="form-group">
+          <label for="student-university">College / University Name</label>
+          <input type="text" id="student-university" placeholder="VIT University" required>
+        </div>
+
+        <div class="form-group">
+          <label for="student-whatsapp">WhatsApp Number (For daily challenge delivery)</label>
+          <div class="phone-input-wrapper">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" id="student-whatsapp" placeholder="9876543210" pattern="[6789][0-9]{9}" required title="Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.">
+          </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="terms-agree" required checked>
+          <label for="terms-agree">I understand that I must maintain a 7-day streak to claim my verified certificate. I agree to receive daily challenges via WhatsApp.</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-glow">
+          Confirm Registration & Get Link &rarr;
+        </button>
+        <div style="text-align: center; margin-top: 18px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.08); font-size: 0.8rem;">
+          <span style="color: var(--text-muted);">Or register directly using our official </span>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrA-e2AbxiQ77TaRJytjsC0ILkxpSkZ5Zm5kxl0ghxK_ikzA/viewform" target="_blank" style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline;">Google Form Link &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL (POST-SIGNUP POPUP) -->
+  <div id="success-modal" class="modal-overlay">
+    <div class="success-card modal-card text-center">
+      <div class="success-icon">🎉</div>
+      <h2>Registration Confirmed!</h2>
+      <p class="success-intro">Welcome to Cohort #84, <strong id="success-name-display">Scholar</strong>!</p>
+      
+      <div class="onboarding-steps-container">
+        <h4>🚨 CRITICAL NEXT STEPS TO ACTIVATE CHALLENGE</h4>
+        <div class="onboarding-step-item">
+          <div class="step-badge">1</div>
+          <div class="step-text">
+            <h5>Join the Official WhatsApp Cohort</h5>
+            <p>Day 1 challenge triggers instantly inside the WhatsApp Group. Click below to join.</p>
+            <a href="https://wa.me/mockgroup" target="_blank" class="btn btn-emerald btn-whatsapp-join" onclick="completeOnboardingStep1()">
+              🟢 Click to Join WhatsApp Group
+            </a>
+          </div>
+        </div>
+
+        <div class="onboarding-step-item">
+          <div class="step-badge">2</div>
+          <div class="step-text">
+            <h5>Share Custom Referral Link</h5>
+            <p>Copy and share your unique referral link to earn leaderboard points and secure your rank!</p>
+            <div class="referral-link-box">
+              <input type="text" id="custom-referral-input" readonly value="https://aiacademy.edu/challenge?ref=10283">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyReferralLink()">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary mt-20" onclick="closeSuccessModal()">
+        Close & Check Dashboard
+      </button>
+    </div>
+  </div>
 
   <!-- Loader Script -->
   <script src="app.js"></script>

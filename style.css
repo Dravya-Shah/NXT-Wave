@@ -1305,11 +1305,13 @@ a:hover {
   -webkit-backdrop-filter: blur(12px);
   z-index: 200;
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* Aligns to top for easy scroll support */
   justify-content: center;
   opacity: 0;
   pointer-events: none;
   transition: var(--transition-smooth);
+  overflow-y: auto; /* Enable vertical scrolling for modal */
+  padding: 40px 10px; /* Aesthetic padding when scrolled */
 }
 
 .modal-overlay.modal-open {
