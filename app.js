@@ -51,11 +51,12 @@ function initCountdown() {
 
 function syncCertificateName(name) {
   const previewName = document.getElementById('cert-name-preview');
-  if (name.trim() === '') {
-    previewName.textContent = "YOUR NAME HERE";
-  } else {
-    previewName.textContent = name;
-  }
+  const modalPreviewName = document.getElementById('modal-cert-name-preview');
+  
+  const displayName = name.trim() === '' ? "YOUR NAME HERE" : name;
+  
+  if (previewName) previewName.textContent = displayName;
+  if (modalPreviewName) modalPreviewName.textContent = displayName;
 }
 
 // Generate secure fake cryptographic hash based on name
@@ -284,8 +285,8 @@ function updateStreakUI(streakVal, selectedDay = null) {
    ========================================================================= */
 
 function updateGrowthDashboardStats() {
-  const openedDynamic = localStorage.getItem('challenge_opened_form_dynamic') === 'true';
-  const registeredDynamic = localStorage.getItem('challenge_registered_dynamic') === 'true';
+  const openedDynamic = localStorage.getItem('challenge_opened_form_dynamic') === 'true' || localStorage.getItem('challenge_registered') === 'true';
+  const registeredDynamic = localStorage.getItem('challenge_registered_dynamic') === 'true' || localStorage.getItem('challenge_registered') === 'true';
 
   const openedCount = 1890 + (openedDynamic ? 1 : 0);
   const registeredCount = 930 + (registeredDynamic ? 1 : 0);
@@ -311,7 +312,28 @@ function updateGrowthDashboardStats() {
 function redirectToGoogleForm() {
   localStorage.setItem('challenge_opened_form_dynamic', 'true');
   updateGrowthDashboardStats();
-  window.open('https://docs.google.com/forms/d/e/1FAIpQLSfrA-e2AbxiQ77TaRJytjsC0ILkxpSkZ5Zm5kxl0ghxK_ikzA/viewform', '_blank');
+
+  // Reset modal step view
+  const stepForm = document.getElementById('modal-step-form');
+  const stepName = document.getElementById('modal-step-name');
+  if (stepForm) stepForm.style.display = 'block';
+  if (stepName) stepName.style.display = 'none';
+
+  openRegisterModal();
+}
+
+function advanceToNameActivation() {
+  const stepForm = document.getElementById('modal-step-form');
+  const stepName = document.getElementById('modal-step-name');
+  
+  if (stepForm) stepForm.style.display = 'none';
+  if (stepName) {
+    stepName.style.display = 'block';
+    
+    // Auto-focus name input
+    const nameInput = document.getElementById('student-name');
+    if (nameInput) nameInput.focus();
+  }
 }
 
 function openRegisterModal() {
@@ -333,15 +355,23 @@ function closeSuccessModal() {
 function handleRegistrationSubmit(e) {
   e.preventDefault();
   
-  const name = document.getElementById('student-name').value.trim();
-  const email = document.getElementById('student-email').value.trim();
-  const university = document.getElementById('student-university').value.trim();
-  const whatsapp = document.getElementById('student-whatsapp').value.trim();
+  const nameInput = document.getElementById('student-name');
+  const name = nameInput ? nameInput.value.trim() : "Scholar";
 
-  if (!name || !email || !university || !whatsapp) {
-    alert("Please fill in all details accurately to secure your registration!");
+  if (!name) {
+    alert("Please enter your name to activate your certificate!");
     return;
   }
+
+  // Pre-fill dummy values for email/whatsapp/university since they already completed Google Forms
+  const emailInput = document.getElementById('student-email');
+  const email = emailInput ? emailInput.value.trim() : "registered@googleform.com";
+
+  const uniInput = document.getElementById('student-university');
+  const university = uniInput ? uniInput.value.trim() : "Verified Alumnus";
+
+  const whatsappInput = document.getElementById('student-whatsapp');
+  const whatsapp = whatsappInput ? whatsappInput.value.trim() : "9999999999";
 
   const userData = { name, email, university, whatsapp };
   localStorage.setItem('challenge_registered', 'true');
@@ -351,13 +381,19 @@ function handleRegistrationSubmit(e) {
   localStorage.setItem('challenge_user_refs', '0'); // Start referrals
 
   // Sync Certificate details
-  document.getElementById('cert-name-preview').textContent = name;
+  const certNamePreview = document.getElementById('cert-name-preview');
+  if (certNamePreview) certNamePreview.textContent = name;
+  
   const hashId = generateSecureHash(name);
-  document.getElementById('cert-id-preview').textContent = hashId;
+  const certIdPreview = document.getElementById('cert-id-preview');
+  if (certIdPreview) certIdPreview.textContent = hashId;
 
   // Add customized values inside Success modal
-  document.getElementById('success-name-display').textContent = name;
-  document.getElementById('custom-referral-input').value = `https://aiacademy.edu/challenge?ref=${hashId.split('-')[2]}`;
+  const successNameDisplay = document.getElementById('success-name-display');
+  if (successNameDisplay) successNameDisplay.textContent = name;
+  
+  const customRefInput = document.getElementById('custom-referral-input');
+  if (customRefInput) customRefInput.value = `https://nxt-wave-pi.vercel.app/?ref=${hashId.split('-')[2]}`;
 
   closeRegisterModal();
   openSuccessModal();
@@ -530,8 +566,8 @@ const funnelInsights = {
 };
 
 function selectFunnelStage(stageId) {
-  const openedDynamic = localStorage.getItem('challenge_opened_form_dynamic') === 'true';
-  const registeredDynamic = localStorage.getItem('challenge_registered_dynamic') === 'true';
+  const openedDynamic = localStorage.getItem('challenge_opened_form_dynamic') === 'true' || localStorage.getItem('challenge_registered') === 'true';
+  const registeredDynamic = localStorage.getItem('challenge_registered_dynamic') === 'true' || localStorage.getItem('challenge_registered') === 'true';
 
   const openedCount = 1890 + (openedDynamic ? 1 : 0);
   const registeredCount = 930 + (registeredDynamic ? 1 : 0);
@@ -663,53 +699,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const hasSubmitted = urlParams.get('submitted') === 'true';
   
   if (hasSubmitted && !isRegistered) {
-    // Customize registration modal dynamically for name activation
-    const modalTitle = document.querySelector('#register-modal .modal-header h3');
-    const modalDesc = document.querySelector('#register-modal .modal-header p');
+    // Skip Step 1 and open Step 2 immediately!
+    const stepForm = document.getElementById('modal-step-form');
+    const stepName = document.getElementById('modal-step-name');
     
-    if (modalTitle) modalTitle.textContent = "Activate Your AI Dashboard ⚡";
-    if (modalDesc) modalDesc.textContent = "Congratulations on completing your Google Form registration! Enter your name below to instantly generate your verified certificate and start your streak.";
-
-    // Pre-fill hidden fields to bypass HTML5 validation and hide their containers
-    const emailInput = document.getElementById('student-email');
-    const uniInput = document.getElementById('student-university');
-    const whatsappInput = document.getElementById('student-whatsapp');
-
-    if (emailInput) {
-      emailInput.value = "registered@googleform.com";
-      emailInput.removeAttribute('required');
-      emailInput.closest('.form-group').style.display = 'none';
-    }
-    if (uniInput) {
-      uniInput.value = "Verified Alumnus";
-      uniInput.removeAttribute('required');
-      uniInput.closest('.form-group').style.display = 'none';
-    }
-    if (whatsappInput) {
-      whatsappInput.value = "9999999999";
-      whatsappInput.removeAttribute('required');
-      // WhatsApp parent is .phone-input-wrapper inside .form-group
-      whatsappInput.closest('.phone-input-wrapper').closest('.form-group').style.display = 'none';
-    }
-
-    // Hide terms checkbox container
-    const termsCheckbox = document.getElementById('terms-agree');
-    if (termsCheckbox) {
-      termsCheckbox.checked = true;
-      termsCheckbox.closest('.checkbox-group').style.display = 'none';
-    }
-
-    // Update submit button text
-    const submitBtn = document.querySelector('#register-modal form button[type="submit"]');
-    if (submitBtn) {
-      submitBtn.innerHTML = "Activate Dashboard & Certificate &rarr;";
-    }
-
-    // Hide Google Form backup link (since they already submitted it!)
-    const backupLink = document.querySelector('#register-modal form div[style*="text-align: center"]');
-    if (backupLink) {
-      backupLink.style.display = 'none';
-    }
+    if (stepForm) stepForm.style.display = 'none';
+    if (stepName) stepName.style.display = 'block';
 
     // Auto-open modal with a 500ms smooth delay
     setTimeout(() => {

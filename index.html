@@ -858,53 +858,54 @@
       </div>
     </footer>
   </main>
-  <!-- REGISTRATION MODAL FORM -->
+  <!-- REGISTRATION MODAL FORM (EMBEDDED GOOGLE FORM) -->
   <div id="register-modal" class="modal-overlay">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width: 680px; width: 100%;">
       <button class="close-modal-btn" onclick="closeRegisterModal()">&times;</button>
       
-      <div class="modal-header">
-        <h3>Claim Your Free Spot ⚡</h3>
-        <p>Complete this form to secure your seat in Cohort #84, start your streak, and preview your certificate.</p>
-      </div>
-      
-      <form id="registration-form" onsubmit="handleRegistrationSubmit(event)">
-        <div class="form-group">
-          <label for="student-name">Full Name (Exactly as on Certificate)</label>
-          <input type="text" id="student-name" placeholder="John Doe" required oninput="syncCertificateName(this.value)">
+      <!-- STEP 1: Embedded Google Form View -->
+      <div id="modal-step-form">
+        <div class="modal-header" style="margin-bottom: 20px;">
+          <h3>Complete Your Registration ⚡</h3>
+          <p>Please fill out our official enrollment form below to register your spot in Cohort #84.</p>
         </div>
-
-        <div class="form-group">
-          <label for="student-email">University Email Address</label>
-          <input type="email" id="student-email" placeholder="john.doe@university.edu" required>
+        
+        <div class="google-form-iframe-wrapper" style="margin-bottom: 20px;">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfrA-e2AbxiQ77TaRJytjsC0ILkxpSkZ5Zm5kxl0ghxK_ikzA/viewform?embedded=true" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" style="border-radius:12px; background:rgba(255,255,255,0.02); border: 1px solid var(--border-color);">Loading…</iframe>
         </div>
-
-        <div class="form-group">
-          <label for="student-university">College / University Name</label>
-          <input type="text" id="student-university" placeholder="VIT University" required>
-        </div>
-
-        <div class="form-group">
-          <label for="student-whatsapp">WhatsApp Number (For daily challenge delivery)</label>
-          <div class="phone-input-wrapper">
-            <span class="phone-prefix">+91</span>
-            <input type="tel" id="student-whatsapp" placeholder="9876543210" pattern="[6789][0-9]{9}" required title="Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.">
-          </div>
-        </div>
-
-        <div class="form-group checkbox-group">
-          <input type="checkbox" id="terms-agree" required checked>
-          <label for="terms-agree">I understand that I must maintain a 7-day streak to claim my verified certificate. I agree to receive daily challenges via WhatsApp.</label>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block btn-glow">
-          Confirm Registration & Get Link &rarr;
+        
+        <button type="button" class="btn btn-primary btn-block btn-glow" onclick="advanceToNameActivation()">
+          I Have Submitted My Google Form &rarr;
         </button>
-        <div style="text-align: center; margin-top: 18px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.08); font-size: 0.8rem;">
-          <span style="color: var(--text-muted);">Or register directly using our official </span>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrA-e2AbxiQ77TaRJytjsC0ILkxpSkZ5Zm5kxl0ghxK_ikzA/viewform" target="_blank" style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline;">Google Form Link &rarr;</a>
+      </div>
+
+      <!-- STEP 2: Name Activation & Real-Time Certificate Preview View (Hidden by default) -->
+      <div id="modal-step-name" style="display: none;">
+        <div class="modal-header" style="margin-bottom: 20px;">
+          <h3>Activate Your AI Certificate 🎓</h3>
+          <p>Google Form submitted successfully! Enter your name below to instantly synchronize your certificate preview and active dashboard.</p>
         </div>
-      </form>
+
+        <!-- Mini Real-Time Certificate Sync Card -->
+        <div class="mini-cert-preview" style="background: rgba(0,0,0,0.3); border: 2px double var(--accent-gold); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; font-family: var(--font-heading); box-shadow: inset 0 0 20px rgba(212,175,55,0.08); position: relative; overflow: hidden;">
+          <div style="font-size: 0.65rem; color: var(--accent-gold); font-weight: 800; letter-spacing: 0.08em; margin-bottom: 6px;">AI ACADEMY CREDENTIALS</div>
+          <div id="modal-cert-name-preview" style="font-size: 1.3rem; font-weight: 700; color: var(--text-main); margin: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.15); display: inline-block; min-width: 180px; text-transform: uppercase; text-shadow: 0 0 10px rgba(255,255,255,0.1);">YOUR NAME HERE</div>
+          <div style="font-size: 0.48rem; color: var(--text-muted); font-style: italic;">Verified Certificate Preview • ID: CRED-AI-PENDING</div>
+          <div style="position: absolute; top: 50%; left: 50%; width: 140%; height: 25px; background: rgba(244,63,94,0.1); border-top: 1px solid rgba(244,63,94,0.2); border-bottom: 1px solid rgba(244,63,94,0.2); transform: translate(-50%,-50%) rotate(-20deg); pointer-events: none; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; color: var(--accent-alert); font-weight: 800; letter-spacing: 0.15em;">WATERMARKED PREVIEW</div>
+        </div>
+
+        <form id="registration-form" onsubmit="handleRegistrationSubmit(event)">
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label for="student-name">Full Name (Exactly as it should appear on Certificate)</label>
+            <input type="text" id="student-name" placeholder="John Doe" required oninput="syncCertificateName(this.value)">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-glow">
+            Activate My Dashboard & Certificate &rarr;
+          </button>
+        </form>
+      </div>
+
     </div>
   </div>
 
