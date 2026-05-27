@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7-Day Free AI Skills Challenge | Master ChatGPT, Automations & AI Tools</title>
+  <meta name="description" content="Join the free 7-Day AI Skills Challenge. Master prompt engineering, AI image generation, automations, and earn a verified AI certificate. Boost your career today!">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+  <!-- DUAL VIEW TOGGLE HEADER -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">AI<span>Academy</span></span>
+      </div>
+      
+      <div class="view-toggle-container">
+        <button id="btn-view-landing" class="toggle-btn active" onclick="switchView('landing')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z"/></svg>
+          Student Landing Page
+        </button>
+        <button id="btn-view-dashboard" class="toggle-btn growth-badge-btn" onclick="switchView('dashboard')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+          Growth Analyst Portal
+          <span class="pulse-dot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 1. STUDENT LANDING PAGE VIEW -->
+  <!-- ========================================================================= -->
+  <main id="student-landing-page" class="view-section active">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-background-glow"></div>
+      <div class="section-container">
+        <div class="hero-grid">
+          
+          <div class="hero-content">
+            <div class="trust-badge">
+              <span class="stars">★★★★★</span>
+              <span class="badge-text">Join 15,200+ students leveling up</span>
+            </div>
+            
+            <h1 class="hero-title">
+              Master <span class="gradient-text">Practical AI</span> in 7 Days.<br>
+              Zero Coding Required.
+            </h1>
+            
+            <p class="hero-subtitle">
+              Stop falling behind. Build custom GPTs, automate 90% of your manual workflows, master Midjourney art, and secure a verified portfolio-ready AI Certificate. Completely Free.
+            </p>
+            
+            <!-- Dynamic Countdown Timer -->
+            <div class="countdown-card">
+              <span class="countdown-label">🚨 Cohort Closing Soon: Spots Remaining: <strong class="color-alert">24</strong></span>
+              <div class="timer-display">
+                <div class="time-block"><span id="timer-hours">13</span><label>hours</label></div>
+                <div class="time-separator">:</div>
+                <div class="time-block"><span id="timer-minutes">42</span><label>mins</label></div>
+                <div class="time-separator">:</div>
+                <div class="time-block"><span id="timer-seconds">19</span><label>secs</label></div>
+              </div>
+            </div>
+            
+            <div class="hero-cta-wrapper">
+              <button class="btn btn-primary btn-glow ripple-btn" onclick="openRegisterModal()">
+                Claim Your Free Spot Now &rarr;
+              </button>
+              <div class="cta-microcopy">
+                <span>⏱️ Takes 45 seconds</span>
+                <span>•</span>
+                <span>🎓 Free Certificate Included</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Live Interactive Certificate preview -->
+          <div class="hero-visual">
+            <div class="certificate-preview-wrapper">
+              <div class="certificate-preview" id="certificate-card">
+                <div class="cert-border-inner">
+                  <div class="cert-header">
+                    <span class="cert-logo">⚡ AI ACADEMY</span>
+                    <span class="cert-badge-gold">VERIFIED</span>
+                  </div>
+                  
+                  <div class="cert-title">CERTIFICATE OF AI MASTERY</div>
+                  <p class="cert-text">This is proudly presented to</p>
+                  
+                  <div class="cert-name" id="cert-name-preview">YOUR NAME HERE</div>
+                  
+                  <p class="cert-description">
+                    for successfully demonstrating mastery in Prompt Engineering, Custom GPT Architecture, Midjourney Creative Design, and Autonomous Workspace Automations during the 7-Day AI Skills Challenge.
+                  </p>
+                  
+                  <div class="cert-footer">
+                    <div class="cert-sign">
+                      <span class="signature">Aditya Varma</span>
+                      <label>Program Director</label>
+                    </div>
+                    <div class="cert-meta">
+                      <span class="cert-date">Date: May 2026</span>
+                      <span class="cert-code">ID: <span id="cert-id-preview">SECURE_HASH_PENDING</span></span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Watermark overlay to prevent fraud -->
+                <div class="cert-watermark">
+                  <div class="watermark-text">WATERMARKED PREVIEW ONLY</div>
+                </div>
+              </div>
+              
+              <!-- Security / Verification Caption -->
+              <div class="certificate-security-caption">
+                <span class="sec-icon">🔒</span>
+                <p>
+                  <strong>Verification Warning:</strong> This is a secure display preview. Your official, high-resolution certificate will unlock on <strong>Day 7</strong> and will feature a unique <strong>Verification ID Code</strong> registered on our public credentials directory. Premature downloads/copies are cryptographically invalid.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof Trust Bar -->
+    <section class="trust-bar">
+      <div class="section-container text-center">
+        <p class="trust-bar-title">OUR ALUMNI WORK AT WORLD-CLASS BRANDS</p>
+        <div class="logos-grid">
+          <div class="logo-item">Google</div>
+          <div class="logo-item">Microsoft</div>
+          <div class="logo-item">Deloitte</div>
+          <div class="logo-item">Accenture</div>
+          <div class="logo-item">Amazon</div>
+          <div class="logo-item">Razorpay</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Streaks & Live Leaderboard (Gamification Section) -->
+    <section class="gamification-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Built with Gamified Motivation</h2>
+          <p class="section-subtitle">We don't do boring courses. Build streaks, climb the leaderboard, refer friends, and unlock premium cash rewards!</p>
+        </div>
+        
+        <div class="gamified-grid">
+          <!-- 1. Live Interactive Leaderboard -->
+          <div class="card leaderboard-card">
+            <div class="card-header">
+              <h3>🏆 Live Referral Leaderboard</h3>
+              <span class="card-badge">Cohort #84</span>
+            </div>
+            <p class="card-desc">Refer friends using your custom link post-signup. Rank #1 gets an <strong>iPad Air</strong>. Top 10 win premium AI tools licenses!</p>
+            
+            <div class="leaderboard-list" id="leaderboard-items">
+              <!-- Dynamically populated in app.js -->
+            </div>
+            
+            <div class="leaderboard-footer">
+              <span class="leaderboard-highlight">💡 100 points awarded per referral</span>
+            </div>
+          </div>
+
+          <!-- 2. Interactive Streak Tracker & Rewards -->
+          <div class="card streak-card">
+            <div class="card-header">
+              <h3>🔥 Your 7-Day Completion Journey</h3>
+              <span class="streak-count" id="active-streak-count">Streak: 0 Days</span>
+            </div>
+            <p class="card-desc">Complete daily 15-minute challenges on WhatsApp. Break your streak, and you lose your free verified certificate!</p>
+            
+            <div class="streak-tracker-widget">
+              <div class="streak-timeline">
+                <div class="timeline-progress-bar">
+                  <div class="timeline-progress-fill" id="streak-progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="days-row">
+                  <div class="day-dot active-day" onclick="simulateStreak(1)">
+                    <span class="day-num">D1</span>
+                    <span class="day-check">✓</span>
+                  </div>
+                  <div class="day-dot locked-day" id="day-dot-2" onclick="simulateStreak(2)">
+                    <span class="day-num">D2</span>
+                    <span class="day-check">✓</span>
+                  </div>
+                  <div class="day-dot locked-day" id="day-dot-3" onclick="simulateStreak(3)">
+                    <span class="day-num">D3</span>
+                    <span class="day-check">✓</span>
+                  </div>
+                  <div class="day-dot locked-day" id="day-dot-4" onclick="simulateStreak(4)">
+                    <span class="day-num">D4</span>
+                    <span class="day-check">✓</span>
+                  </div>
+                  <div class="day-dot locked-day" id="day-dot-5" onclick="simulateStreak(5)">
+                    <span class="day-num">D5</span>
+                    <span class="day-check">✓</span>
+                  </div>
+                  <div class="day-dot locked-day" id="day-dot-6" onclick="simulateStreak(6)">
+                    <span class="day-num">D6</span>
+                    <span class="day-check">✓</span>
+                  </div>
+                  <div class="day-dot locked-day" id="day-dot-7" onclick="simulateStreak(7)">
+                    <span class="day-num">D7</span>
+                    <span class="day-check">🛡️</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="streak-details-box" id="streak-info-box">
+                <h4 id="streak-info-title">Day 1: Prompt Engineering Mastery</h4>
+                <p id="streak-info-desc">Register to unlock your first streak day. You will learn the exact frameworks (RTF, Few-Shot) used by pro prompt engineers to prompt 10x better.</p>
+              </div>
+            </div>
+
+            <!-- Rewards Grid -->
+            <div class="rewards-widget">
+              <h4>🎁 Unlockable Milestone Rewards</h4>
+              <div class="rewards-grid">
+                <div class="reward-item opacity-50" id="reward-1">
+                  <span class="reward-icon">📁</span>
+                  <div class="reward-text">
+                    <h5>AI Swipes File</h5>
+                    <label>Unlocks Day 1</label>
+                  </div>
+                </div>
+                <div class="reward-item opacity-50" id="reward-3">
+                  <span class="reward-icon">🚀</span>
+                  <div class="reward-text">
+                    <h5>GPT Automation Pack</h5>
+                    <label>Unlocks Day 3</label>
+                  </div>
+                </div>
+                <div class="reward-item opacity-50" id="reward-7">
+                  <span class="reward-icon">🎓</span>
+                  <div class="reward-text">
+                    <h5>Verified Certificate</h5>
+                    <label>Unlocks Day 7</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Curriculum Section -->
+    <section class="curriculum-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <h2 class="section-title">The 7-Day Fast-Track Blueprint</h2>
+          <p class="section-subtitle">15 minutes a day. Structured micro-lessons delivered directly to your WhatsApp. Fast, practical, and highly engaging.</p>
+        </div>
+        
+        <div class="curriculum-grid">
+          
+          <div class="curriculum-card">
+            <div class="curr-day">Day 01</div>
+            <h3>Supercharging Output with Prompt Engineering</h3>
+            <p>Master advanced frameworks (Role, Task, Context, Constraints) to force ChatGPT to generate professional-grade business outputs, copy, and reports instead of generic text.</p>
+            <span class="curr-tag">Key Outcome: Craft custom prompts</span>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curr-day">Day 02</div>
+            <h3>Creative Design with Midjourney & Canva</h3>
+            <p>Develop hyper-realistic imagery and studio-quality marketing assets. Translate complex visual concepts into structured midjourney prompt seeds and polish them inside Canva.</p>
+            <span class="curr-tag">Key Outcome: Design commercial visual assets</span>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curr-day">Day 03</div>
+            <h3>Workflow Automation & Zero-Code Scripting</h3>
+            <p>Integrate Make.com, Zapier, and ChatGPT to automate repetitive boring tasks: auto-scheduling meetings, summarizing client feedback, and generating auto-replies.</p>
+            <span class="curr-tag">Key Outcome: Build an automatic workflow</span>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curr-day">Day 04</div>
+            <h3>Building Custom GPTs & Custom Assistants</h3>
+            <p>Build and train customized AI agents trained on specific data (like your syllabus or company handbooks) to perform personalized tutoring, copywriting, or analytics.</p>
+            <span class="curr-tag">Key Outcome: Launch a functional Custom GPT</span>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curr-day">Day 05</div>
+            <h3>AI Coding & App Creation (No-Code/AI Dev)</h3>
+            <p>Use modern AI IDEs (Cursor/Replit) to build, deploy, and launch a complete web application. Understand how to direct AI to debug, write clean code, and ship features.</p>
+            <span class="curr-tag">Key Outcome: Ship a live simple web utility</span>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curr-day">Day 06</div>
+            <h3>Autonomous Agents & Deep Research Engines</h3>
+            <p>Deploy AI agents that browse the web, aggregate research papers, extract structured competitor intelligence, and build complete analytics briefings automatically.</p>
+            <span class="curr-tag">Key Outcome: Deploy research agents</span>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curr-day">Day 07</div>
+            <h3>Monetization: Landing Gigs & Internships</h3>
+            <p>Translate your 7-day skills into income. Learn how to pitch AI consulting to local businesses, set up Upwork/Fiverr portfolios, and command high freelance hourly rates.</p>
+            <span class="curr-tag">Key Outcome: Pitch proposal & get certified</span>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-50">
+          <button class="btn btn-primary btn-glow ripple-btn" onclick="openRegisterModal()">
+            Enroll Now to Unlock Day 1 Free &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Social Proof -->
+    <section class="testimonials-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <h2 class="section-title">What Students Say About Our Challenges</h2>
+          <p class="section-subtitle">Real feedback from university students and early professionals who transformed their daily workflows.</p>
+        </div>
+        
+        <div class="testimonials-grid">
+          <div class="card testimonial-card">
+            <div class="t-rating">★★★★★</div>
+            <p class="t-quote">"I was skeptical about another 7-day challenge, but the gamified leaderboard completely hooked me. I referred 8 classmates to get the iPad points, and the custom GPT automation lesson helped me build a summarizer that saves me 5 hours of study time weekly."</p>
+            <div class="t-author">
+              <div class="t-avatar">R</div>
+              <div class="t-details">
+                <h4>Rohan Deshmukh</h4>
+                <label>BITS Pilani, Computer Science Student</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card testimonial-card">
+            <div class="t-rating">★★★★★</div>
+            <p class="t-quote">"The WhatsApp prompt micro-lessons are genius! They take exactly 10 minutes to finish in between lectures, and the watermarked certificate preview kept me super motivated to maintain my streak until Day 7. Unlocked my official verified certificate yesterday!"</p>
+            <div class="t-author">
+              <div class="t-avatar">S</div>
+              <div class="t-details">
+                <h4>Sanya Kapoor</h4>
+                <label>SRM University, Business Analytics Student</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card testimonial-card">
+            <div class="t-rating">★★★★★</div>
+            <p class="t-quote">"Using the Day 5 AI Coding framework, I built a portfolio website for a local dentist client and earned my first ₹15,000 online. I've never written a line of HTML in my life before this challenge. Truly life-changing!"</p>
+            <div class="t-author">
+              <div class="t-avatar">K</div>
+              <div class="t-details">
+                <h4>Karthik Nair</h4>
+                <label>VIT Vellore, Mechanical Engineering Student</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">Is this challenge really 100% free?</button>
+            <div class="faq-answer">
+              <p>Yes. The 7-day curriculum is entirely free. We want to democratize AI education for university students. Our revenue comes from our advanced enterprise partnerships and optional long-term AI engineering bootcamps.</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">How are lessons delivered?</button>
+            <div class="faq-answer">
+              <p>Immediately after signing up, you will join our secure WhatsApp Cohort Group. Every morning at 8:00 AM, you will receive a micro-lesson containing interactive prompts, resources, and a 15-minute challenge. Submit your completion code inside our chat to maintain your streak.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">How do I get my verified certificate?</button>
+            <div class="faq-answer">
+              <p>Your certificate is unlocked on Day 7 after verifying at least 5 out of 7 daily challenge completion codes. It will be officially issued with a unique, secure verification hash ID that you can link directly on your LinkedIn profile.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">Do I need programming background?</button>
+            <div class="faq-answer">
+              <p>Absolutely not. This program is designed specifically for non-technical students. If you know how to search Google and type in chat apps, you are perfectly qualified to complete this masterclass.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="section-container text-center">
+        <p>&copy; 2026 AI Academy. All rights reserved. Empowering growth, one streak at a time.</p>
+      </div>
+    </footer>
+
+    <!-- REGISTRATION MODAL FORM -->
+    <div id="register-modal" class="modal-overlay">
+      <div class="modal-card">
+        <button class="close-modal-btn" onclick="closeRegisterModal()">&times;</button>
+        
+        <div class="modal-header">
+          <h3>Claim Your Free Spot ⚡</h3>
+          <p>Complete this form to secure your seat in Cohort #84, start your streak, and preview your certificate.</p>
+        </div>
+        
+        <form id="registration-form" onsubmit="handleRegistrationSubmit(event)">
+          <div class="form-group">
+            <label for="student-name">Full Name (Exactly as on Certificate)</label>
+            <input type="text" id="student-name" placeholder="John Doe" required oninput="syncCertificateName(this.value)">
+          </div>
+
+          <div class="form-group">
+            <label for="student-email">University Email Address</label>
+            <input type="email" id="student-email" placeholder="john.doe@university.edu" required>
+          </div>
+
+          <div class="form-group">
+            <label for="student-university">College / University Name</label>
+            <input type="text" id="student-university" placeholder="VIT University" required>
+          </div>
+
+          <div class="form-group">
+            <label for="student-whatsapp">WhatsApp Number (For daily challenge delivery)</label>
+            <div class="phone-input-wrapper">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="student-whatsapp" placeholder="9876543210" pattern="[6789][0-9]{9}" required title="Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.">
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="terms-agree" required checked>
+            <label for="terms-agree">I understand that I must maintain a 7-day streak to claim my verified certificate. I agree to receive daily challenges via WhatsApp.</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-glow">
+            Confirm Registration & Get Link &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SUCCESS MODAL (POST-SIGNUP POPUP) -->
+    <div id="success-modal" class="modal-overlay">
+      <div class="success-card modal-card text-center">
+        <div class="success-icon">🎉</div>
+        <h2>Registration Confirmed!</h2>
+        <p class="success-intro">Welcome to Cohort #84, <strong id="success-name-display">Scholar</strong>!</p>
+        
+        <div class="onboarding-steps-container">
+          <h4>🚨 CRITICAL NEXT STEPS TO ACTIVATE CHALLENGE</h4>
+          <div class="onboarding-step-item">
+            <div class="step-badge">1</div>
+            <div class="step-text">
+              <h5>Join the Official WhatsApp Cohort</h5>
+              <p>Day 1 challenge triggers instantly inside the WhatsApp Group. Click below to join.</p>
+              <a href="https://wa.me/mockgroup" target="_blank" class="btn btn-emerald btn-whatsapp-join" onclick="completeOnboardingStep1()">
+                🟢 Click to Join WhatsApp Group
+              </a>
+            </div>
+          </div>
+
+          <div class="onboarding-step-item">
+            <div class="step-badge">2</div>
+            <div class="step-text">
+              <h5>Share Custom Referral Link</h5>
+              <p>Copy and share your unique referral link to earn leaderboard points and secure your rank!</p>
+              <div class="referral-link-box">
+                <input type="text" id="custom-referral-input" readonly value="https://aiacademy.edu/challenge?ref=10283">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyReferralLink()">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary mt-20" onclick="closeSuccessModal()">
+          Close & Check Dashboard
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 2. GROWTH ANALYST PORTAL (MARKETING STRATEGY & FUNNEL ANALYSIS) -->
+  <!-- ========================================================================= -->
+  <main id="growth-analyst-portal" class="view-section">
+    <section class="dashboard-hero">
+      <div class="section-container">
+        <div class="dashboard-header-block">
+          <div class="badge-growth-analyst">MARKETING & GROWTH CASE STUDY</div>
+          <h1>Growth Intern Strategic Blueprint</h1>
+          <p>
+            An analytical teardown of conversion funnel dynamics, strategic competitor intelligence, and data-backed growth experiments compiled for review.
+          </p>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="metrics-summary-grid">
+          <div class="metric-summary-card">
+            <label>Landing Page Visits</label>
+            <h3>4,200</h3>
+            <span class="m-sub">Base traffic sample</span>
+          </div>
+          <div class="metric-summary-card text-emerald">
+            <label>Net Registrations</label>
+            <h3>930</h3>
+            <span class="m-sub">22.14% Visit-to-Reg Conversion</span>
+          </div>
+          <div class="metric-summary-card text-alert">
+            <label>Biggest Drop-Off Stage</label>
+            <h3>Registered &rarr; Day 1</h3>
+            <span class="m-sub">58.06% Student Loss (Leakage)</span>
+          </div>
+          <div class="metric-summary-card text-cyan">
+            <label>Day 7 paid conversion</label>
+            <h3>36.92%</h3>
+            <span class="m-sub">Of 7-day completion group</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 3: Interactive Funnel Analysis Section -->
+    <section class="funnel-analysis-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Interactive conversion Funnel Analysis</h2>
+          <p class="section-subtitle">Visualizing cohort leakage across 6 critical stages. Hover/Click on stages to reveal direct insights, psychologies, and solutions.</p>
+        </div>
+
+        <div class="funnel-analytics-grid">
+          
+          <!-- Funnel SVG Visualization -->
+          <div class="card funnel-visual-card">
+            <h3>📊 Cohort Drop-Off Visualizer</h3>
+            
+            <div class="svg-funnel-wrapper">
+              <svg viewBox="0 0 500 450" class="funnel-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid Lines -->
+                <line x1="250" y1="20" x2="250" y2="430" stroke="#1E293B" stroke-dasharray="4,4"/>
+                
+                <!-- STAGE 1: Visits (4200) -->
+                <polygon points="50,30 450,30 420,90 80,90" class="funnel-polygon stage-visits active" onclick="selectFunnelStage('visits')"/>
+                <text x="250" y="60" class="funnel-text">1. Landing Page Visits: 4,200 (100%)</text>
+                
+                <!-- STAGE 2: Opened Form (1890) -->
+                <polygon points="85,95 415,95 385,155 115,155" class="funnel-polygon stage-opened" onclick="selectFunnelStage('opened')"/>
+                <text x="250" y="125" class="funnel-text">2. Opened Form: 1,890 (45.0%)</text>
+                
+                <!-- STAGE 3: Registered (930) -->
+                <polygon points="120,160 380,160 350,220 150,220" class="funnel-polygon stage-registered" onclick="selectFunnelStage('registered')"/>
+                <text x="250" y="190" class="funnel-text">3. Registered: 930 (22.1%)</text>
+                
+                <!-- STAGE 4: Attended Day 1 (390) - LEAK CRITICAL -->
+                <polygon points="155,225 345,225 315,285 185,285" class="funnel-polygon stage-attended critical-leak" onclick="selectFunnelStage('attended')"/>
+                <text x="250" y="255" class="funnel-text fill-alert">⚠️ 4. Attended Day 1: 390 (9.3%)</text>
+                
+                <!-- STAGE 5: Completed 7 Days (130) -->
+                <polygon points="190,290 310,290 280,350 220,350" class="funnel-polygon stage-completed" onclick="selectFunnelStage('completed')"/>
+                <text x="250" y="320" class="funnel-text">5. Completed 7 Days: 130 (3.1%)</text>
+                
+                <!-- STAGE 6: Paid Conversion (48) -->
+                <polygon points="225,355 275,355 260,415 240,415" class="funnel-polygon stage-paid" onclick="selectFunnelStage('paid')"/>
+                <text x="250" y="388" class="funnel-text fill-emerald">⚡ 6. Paid Upsell: 48 (1.1%)</text>
+              </svg>
+            </div>
+            <div class="funnel-instruction-footer text-center">
+              <span>👉 Click any horizontal tier of the funnel to toggle detailed strategic breakdown.</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Analysis Insight Card -->
+          <div class="card insight-analysis-card" id="funnel-insight-card">
+            <!-- Dynamically populated in app.js -->
+            <div class="insight-placeholder-state">
+              <h4>Select a Funnel Stage to View Strategic Analysis</h4>
+              <p>Click on any segment of the funnel diagram to populate the quantitative drop-offs, user psychology bottlenecks, and star-growth remedies.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: Competitor Analysis & Gaps Section -->
+    <section class="competitor-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="badge-growth-analyst">PART 2: COMPETITOR INTELLIGENCE</div>
+          <h2 class="section-title">Direct Competitor Teardown</h2>
+          <p class="section-subtitle">Analyzing <strong>Be10x</strong> (leading AI skills workshop competitor) to dissect their growth channels, funnel structures, positioning, and tactical execution gaps.</p>
+        </div>
+
+        <div class="competitor-tabs-container">
+          <div class="tabs-header">
+            <button class="tab-header-btn active" onclick="switchCompetitorTab(this, 'comp-funnel')">1. Conversion Funnel</button>
+            <button class="tab-header-btn" onclick="switchCompetitorTab(this, 'comp-channels')">2. Acquisition Channels</button>
+            <button class="tab-header-btn" onclick="switchCompetitorTab(this, 'comp-positioning')">3. Product Positioning</button>
+            <button class="tab-header-btn" onclick="switchCompetitorTab(this, 'comp-content')">4. Content Strategy</button>
+            <button class="tab-header-btn tab-highlight-alert" onclick="switchCompetitorTab(this, 'comp-gaps')">5. Identified Gaps (Our Edge)</button>
+          </div>
+
+          <div class="tab-content active" id="comp-funnel">
+            <div class="teardown-grid">
+              <div class="teardown-info">
+                <h3>Be10x Student Onboarding Funnel</h3>
+                <p>Be10x operates a highly commercialized 3-hour paid masterclass (usually priced at ₹299 or ₹9). Their onboarding is optimized to capture immediate payment using strong promotional pricing.</p>
+                <div class="step-list">
+                  <div class="step-item">
+                    <strong>Stage 1: Discovery</strong>
+                    <p>Primarily targeted through Instagram & YouTube performance ads showcasing "AI taking your job."</p>
+                  </div>
+                  <div class="step-item">
+                    <strong>Stage 2: High-Intent Landing Page</strong>
+                    <p>Clean, feature-dense page loaded with alarmist headline hooks, trust banners, and immediate checkout buttons.</p>
+                  </div>
+                  <div class="step-item">
+                    <strong>Stage 3: WhatsApp Group Redirect</strong>
+                    <p>Post-payment redirection to an automated WhatsApp broadcast community for workshop links.</p>
+                  </div>
+                  <div class="step-item">
+                    <strong>Stage 4: Live Event & Pitch</strong>
+                    <p>A fast-paced, high-energy 3-hour Zoom/YouTube Live session concluding with a steep upsell to their ₹25,000+ long-term tech bootcamp.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="teardown-metrics-box">
+                <h4>Funnel Comparison Insights</h4>
+                <ul>
+                  <li><strong>Paid Entry Filter:</strong> By charging ₹9–₹299, Be10x filters out low-intent users, resolving the Day 1 attendance leak we see in free challenges.</li>
+                  <li><strong>Time-to-Value:</strong> A single 3-hour session reduces the friction of student drop-off across a multi-day course, but severely limits actual practical skills absorption.</li>
+                  <li><strong>Engagement Drop:</strong> Their one-way live webinar suffers massive drop-offs within the first 60 minutes due to heavy self-promotional pitches.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="comp-channels">
+            <div class="teardown-grid">
+              <div class="teardown-info">
+                <h3>Acquisition Channel Allocation</h3>
+                <p>Be10x relies almost entirely on inorganic, paid-performance marketing models. This makes their business highly dependent on rising ad-network CPMs.</p>
+                <table class="teardown-table">
+                  <thead>
+                    <tr>
+                      <th>Platform</th>
+                      <th>Use Case & Priority</th>
+                      <th>Tactical Execution Style</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Instagram Ad Network</strong></td>
+                      <td>Primary Acquisition (70%)</td>
+                      <td>Loud, high-production UGC reels from founders warning students about "Tech Layoffs."</td>
+                    </tr>
+                    <tr>
+                      <td><strong>YouTube In-Stream</strong></td>
+                      <td>Secondary Acquisition (20%)</td>
+                      <td>Video overlays targeted at students browsing programming tutorials and career advice.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>LinkedIn organic/Paid</strong></td>
+                      <td>Corporate Positioning (5%)</td>
+                      <td>Founder-led thought leadership discussing general artificial intelligence market trends.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>WhatsApp Marketing</strong></td>
+                      <td>Retention / Broadcast (5%)</td>
+                      <td>Automated reminder pushes sent through official business APIs to maximize attendance rates.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="comp-positioning">
+            <div class="teardown-grid">
+              <div class="teardown-info">
+                <h3>Value Proposition & Psychological Anchoring</h3>
+                <p>Be10x leverages a high-pressure, fear-driven value proposition to drive immediate registrations among anxious students and early professionals.</p>
+                
+                <div class="pos-block-grid">
+                  <div class="pos-block">
+                    <h4>1. Fear of Missing Out (FOMO) & Layoffs</h4>
+                    <p>Their core pitch centers around the threatening premise: <em>"AI won't replace you, but a person using AI will."</em> This triggers career anxiety and drives high-intent signups.</p>
+                  </div>
+                  <div class="pos-block">
+                    <h4>2. Extreme Value-Pricing Stack</h4>
+                    <p>They position the program as a ₹9,000 value workshop offered for just ₹299. They stack this with bonuses (e.g., 50+ pre-written prompts, presentation templates) to make the purchase a "no-brainer."</p>
+                  </div>
+                  <div class="pos-block">
+                    <h4>3. The "No-Coding Required" Career Pivot</h4>
+                    <p>They lower the barrier to entry for non-IT students by assuring that mastering AI tools requires zero technical code proficiency, making it widely accessible.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="comp-content">
+            <div class="teardown-grid">
+              <div class="teardown-info">
+                <h3>High-Volume Creative Engine</h3>
+                <p>Their organic and paid creative machinery focuses heavily on video hooks, founder-led demonstrations, and strong student testimonial assets.</p>
+                <ul>
+                  <li><strong>Aggressive Daily UGC Ad Postings:</strong> They test 10+ ad creatives simultaneously on Meta platforms weekly. Creators show off rapid tool capabilities (e.g. creating a presentation in 30 seconds).</li>
+                  <li><strong>Founder-Led Credibility:</strong> Founders present themselves as IIT alumni who have built successful ventures, anchoring credibility to overcome student skepticism.</li>
+                  <li><strong>Before vs. After Testimonials:</strong> Displaying students who were anxious about tech career paths but succeeded in securing internships after mastering AI workflows.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="comp-gaps">
+            <div class="teardown-grid">
+              <div class="teardown-info">
+                <h3 class="text-alert">Competitor Strategic Gaps & Our Opportunities</h3>
+                <p>Through our comprehensive audit of Be10x, we identified 3 major structural deficiencies. The <strong>AI Academy 7-Day Challenge</strong> design has been built specifically to exploit these gaps for hyper-viral growth:</p>
+                
+                <div class="gap-grid">
+                  <div class="gap-card">
+                    <h4>Gap 1: Absence of Organic Referral Engine</h4>
+                    <p><strong>Competitor's Flaw:</strong> Be10x relies 100% on paid ads. They do not leverage their registered student base to drive word-of-mouth growth.</p>
+                    <p class="gap-remedy">🟢 <strong>Our Advantage:</strong> We integrated an interactive **Student Referral Leaderboard** with milestone rewards (iPad Air, tool licenses), creating a viral loop where registered users pull in classmates for free.</p>
+                  </div>
+
+                  <div class="gap-card">
+                    <h4>Gap 2: Lack of Gamified Mechanics</h4>
+                    <p><strong>Competitor's Flaw:</strong> Their onboarding is entirely dry text and transactional checkouts. There is no sense of accomplishment or progress.</p>
+                    <p class="gap-remedy">🟢 <strong>Our Advantage:</strong> Our landing page boasts a **live personalized watermarked certificate preview** and a visual **Streak Tracker**. It makes the education process feel like an achievement game rather than homework.</p>
+                  </div>
+
+                  <div class="gap-card">
+                    <h4>Gap 3: Rigid Time-to-Value Friction</h4>
+                    <p><strong>Competitor's Flaw:</strong> Demanding a continuous block of 3 hours on a weekend leads to massive scheduling conflicts and low attendance relative to purchases.</p>
+                    <p class="gap-remedy">🟢 <strong>Our Advantage:</strong> The **15-minute daily micro-lesson structure** delivered straight to WhatsApp fits seamlessly into a student’s daily routine, dramatically flattening the friction curve.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2 & Part 3: Growth Experiments Briefs -->
+    <section class="experiments-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="badge-growth-analyst">DATA-DRIVEN GROWTH EXPERIMENTS</div>
+          <h2 class="section-title">Tactical Growth Playbooks</h2>
+          <p class="section-subtitle">Two structured, highly actionable growth experiments engineered to solve the most critical friction points of our conversion funnel.</p>
+        </div>
+
+        <div class="experiments-grid">
+          <!-- EXPERIMENT 1: Referral Leaderboard (To Drive Registrations) -->
+          <div class="card experiment-card border-cyan">
+            <div class="exp-header">
+              <span class="exp-number text-cyan">EXPERIMENT #01</span>
+              <h3>Milestone Referral Leaderboard Engine</h3>
+            </div>
+            
+            <div class="exp-body">
+              <div class="exp-meta">
+                <span class="m-badge">Target Stage: <strong>Form Open &rarr; Registration</strong></span>
+                <span class="m-badge">Complexity: <strong>Medium</strong></span>
+              </div>
+
+              <div class="exp-section">
+                <h4>Hypothesis</h4>
+                <p>We believe that adding an interactive referral leaderboard and milestone rewards (like verified certificate validation code, premium AI subscriptions, and physical tech items) will increase overall registrations by **35%** while lowering blended Customer Acquisition Cost (CAC), because college students are highly motivated by peer status and valuable rewards.</p>
+              </div>
+
+              <div class="exp-section">
+                <h4>Execution Blueprint</h4>
+                <ol>
+                  <li><strong>Post-Signup Prompt:</strong> Immediately after registering, students receive a personalized success screen displaying their unique referral link.</li>
+                  <li><strong>WhatsApp Engagement:</strong> The automated welcome broadcast prompts students to refer at least 3 classmates to unlock their Day 1 premium swipe-file bonus instantly.</li>
+                  <li><strong>Social Display:</strong> A live, search-enabled student leaderboard is prominently visible on the landing page, showcasing real-time point shifts.</li>
+                </ol>
+              </div>
+
+              <div class="exp-section">
+                <h4>Metrics & Success Safeguards</h4>
+                <div class="metrics-row">
+                  <div>
+                    <label>North Star Metric</label>
+                    <strong class="color-cyan">Blended Viral K-Factor</strong>
+                    <span>Target: K &gt; 0.35 (Every 10 signups bring 3.5 friends)</span>
+                  </div>
+                  <div>
+                    <label>Experiment Stop Condition</label>
+                    <strong>Adverse Cost Spike</strong>
+                    <span>If referral fraud checks cost &gt; saved CAC</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPERIMENT 2: Onboarding Gamification (To Fix Day 1 Drop-off) -->
+          <div class="card experiment-card border-alert">
+            <div class="exp-header">
+              <span class="exp-number text-alert">EXPERIMENT #02</span>
+              <h3>Gamified Onboarding & Micro-Incentives</h3>
+            </div>
+            
+            <div class="exp-body">
+              <div class="exp-meta">
+                <span class="m-badge">Target Stage: <strong>Registered &rarr; Attended Day 1 (Critical Leak)</strong></span>
+                <span class="m-badge">Complexity: <strong>High</strong></span>
+              </div>
+
+              <div class="exp-section">
+                <h4>Hypothesis</h4>
+                <p>We believe that implementing a 24-hour gamified pre-challenge warm-up loop via WhatsApp and offering immediate micro-incentives (such as an instantly personalized certificate preview code) will increase Day 1 challenge attendance from **41.9% to 65.0%**, because it bridges the emotional excitement gap between signup and course start.</p>
+              </div>
+
+              <div class="exp-section">
+                <h4>Execution Blueprint</h4>
+                <ol>
+                  <li><strong>Instant Gratification:</strong> Upon registration, students are prompted to click a button to claim their "AI Swipes File" which requires entering their first WhatsApp check-in code.</li>
+                  <li><strong>Pre-Challenge Warm-Up (24h prior):</strong> Send a micro-video demonstration outlining a massive time-saving AI hack. Students must submit a simple 1-word keyword reply to verify attendance and set up their active streak.</li>
+                  <li><strong>The Countdown Trigger:</strong> Send a dynamic, highly graphical cohort countdown timer directly into WhatsApp 3 hours before release.</li>
+                </ol>
+              </div>
+
+              <div class="exp-section">
+                <h4>Metrics & Success Safeguards</h4>
+                <div class="metrics-row">
+                  <div>
+                    <label>North Star Metric</label>
+                    <strong class="color-alert">Day 1 WhatsApp Attendance Rate</strong>
+                    <span>Target: &gt; 60% activation of registered users</span>
+                  </div>
+                  <div>
+                    <label>Experiment Stop Condition</label>
+                    <strong>Group Opt-Out Rate</strong>
+                    <span>If WhatsApp group exit rate exceeds 8% in 48 hours</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Submission Center / Toolkit -->
+    <section class="submission-center-section">
+      <div class="section-container">
+        <div class="card submission-card">
+          <div class="card-header text-center">
+            <h3>📂 Growth Intern Submission Package</h3>
+            <p>Everything you need for your final submission is pre-packaged below. Use these links and content blocks in your application.</p>
+          </div>
+          
+          <div class="submission-grid">
+            <div class="sub-column">
+              <h4>🔗 Live Asset Links</h4>
+              <div class="link-item">
+                <label>1. Live Student Landing Page</label>
+                <div class="link-copier">
+                  <input type="text" readonly value="c:/Users/Dravya/Desktop/NXT-Wave/index.html" id="link-landing">
+                  <button class="btn btn-secondary btn-sm" onclick="copyText('link-landing')">Copy Path</button>
+                </div>
+                <span class="link-note">Open in any browser to demonstrate the live interactive certificate generator, leaderboards, and streak timelines.</span>
+              </div>
+
+              <div class="link-item">
+                <label>2. Dynamic Signup Form Hook</label>
+                <div class="link-copier">
+                  <input type="text" readonly value="Integrated Live Registration Modal" id="link-form">
+                  <button class="btn btn-secondary btn-sm" onclick="copyText('link-form')">Copy Title</button>
+                </div>
+                <span class="link-note">Working client-side script in app.js that registers users, validates data, and triggers custom streaks.</span>
+              </div>
+            </div>
+
+            <div class="sub-column">
+              <h4>📝 Document Report</h4>
+              <div class="link-item">
+                <label>3. Structured Strategy Report (Markdown)</label>
+                <div class="link-copier">
+                  <input type="text" readonly value="c:/Users/Dravya/Desktop/NXT-Wave/GROWTH_CAMPAIGN_REPORT.md" id="link-report">
+                  <button class="btn btn-secondary btn-sm" onclick="copyText('link-report')">Copy Path</button>
+                </div>
+                <span class="link-note">Contains the full written report for Part 2 and Part 3 ready for evaluator reading or PDF export.</span>
+              </div>
+              
+              <div class="interactive-export-action text-center mt-30">
+                <p>🏆 <strong>Visual Wow Factor:</strong> Toggle the "Student Landing Page" view at the top of this header to interact with the frontend certificate synchronizer! Type your name inside the signup form modal to see the premium watermark and secure validation hash system.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer border-top-dark">
+      <div class="section-container text-center">
+        <p>Prepared by Growth Marketing Intern Applicant | AI Academy Strategy Portal</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Loader Script -->
+  <script src="app.js"></script>
+</body>
+</html>
